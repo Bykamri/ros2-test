@@ -1,0 +1,35 @@
+# config/controllers.yaml
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+    # Controller untuk Base
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+
+    # Controller untuk Arm
+    joint_trajectory_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+diff_drive_controller:
+  ros__parameters:
+    left_wheel_names: ["front_left_wheel_joint", "rear_left_wheel_joint"]
+    right_wheel_names: ["front_right_wheel_joint", "rear_right_wheel_joint"]
+    wheel_separation: 0.44 # Jarak antar roda kiri & kanan
+    wheel_radius: 0.08
+    use_stamped_vel: false # Menggunakan Twist, bukan TwistStamped
+
+joint_trajectory_controller:
+  ros__parameters:
+    joints:
+      - arm_joint_1
+      - arm_joint_2
+      - arm_joint_3
+      - arm_joint_4
+      - arm_joint_5
+      - arm_joint_6
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity

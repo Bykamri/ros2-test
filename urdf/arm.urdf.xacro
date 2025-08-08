@@ -1,0 +1,35 @@
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:macro name="robot_arm" params="prefix parent">
+        <link name="${prefix}base_arm_link"/>
+        <joint name="${prefix}mount_joint" type="fixed">
+            <parent link="${parent}"/>
+            <child link="${prefix}base_arm_link"/>
+            <origin xyz="0.1 0 0.05" rpy="0 0 0"/>
+        </joint>
+
+        <xacro:property name="link_len" value="0.2"/>
+        <xacro:property name="link_rad" value="0.03"/>
+
+        <xacro:macro name="arm_link_joint" params="num parent_link joint_axis">
+            <link name="${prefix}link_${num}">
+                <visual><geometry><cylinder length="${link_len}" radius="${link_rad}"/></geometry><material name="blue"><color rgba="0 0 0.8 1"/></material></visual>
+                <collision><geometry><cylinder length="${link_len}" radius="${link_rad}"/></geometry></collision>
+                <inertial><mass value="0.2"/><inertia ixx="0.001" iyy="0.001" izz="0.001"/></inertial>
+            </link>
+            <joint name="${prefix}joint_${num}" type="revolute">
+                <parent link="${parent_link}"/>
+                <child link="${prefix}link_${num}"/>
+                <origin xyz="0 0 ${link_len/2}" rpy="0 0 0"/>
+                <axis xyz="${joint_axis}"/>
+                <limit lower="-1.57" upper="1.57" effort="10" velocity="1"/>
+            </joint>
+        </xacro:macro>
+
+        <xacro:arm_link_joint num="1" parent_link="${prefix}base_arm_link" joint_axis="0 0 1"/>
+        <xacro:arm_link_joint num="2" parent_link="${prefix}link_1" joint_axis="0 1 0"/>
+        <xacro:arm_link_joint num="3" parent_link="${prefix}link_2" joint_axis="0 1 0"/>
+        <xacro:arm_link_joint num="4" parent_link="${prefix}link_3" joint_axis="0 1 0"/>
+        <xacro:arm_link_joint num="5" parent_link="${prefix}link_4" joint_axis="0 0 1"/>
+        <xacro:arm_link_joint num="6" parent_link="${prefix}link_5" joint_axis="0 1 0"/>
+    </xacro:macro>
+</robot>
